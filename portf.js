@@ -10,8 +10,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (menuBtn && nav) {
     menuBtn.addEventListener("click", () => {
       nav.classList.toggle("active");
-
-      // accessibilité (aria-expanded)
       const isExpanded = menuBtn.getAttribute("aria-expanded") === "true";
       menuBtn.setAttribute("aria-expanded", !isExpanded);
     });
@@ -23,22 +21,13 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".main-nav a").forEach((link) => {
     link.addEventListener("click", (e) => {
       const href = link.getAttribute("href");
-
       if (!href.startsWith("#")) return;
 
-      const id = href.substring(1);
-      const section = document.getElementById(id);
-
+      const section = document.getElementById(href.substring(1));
       if (!section) return;
 
       e.preventDefault();
-
-      section.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
-
-      // fermer menu mobile après clic
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
       nav?.classList.remove("active");
     });
   });
@@ -49,23 +38,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const fadeElements = document.querySelectorAll(".fade-in");
 
   function showFadeElements() {
-    fadeElements.forEach((el) => {
-      el.classList.add("visible");
-    });
+    fadeElements.forEach((el) => el.classList.add("visible"));
   }
 
   window.addEventListener("load", showFadeElements);
 
   // =========================
-  // SCROLL ANIMATION (simple)
+  // SCROLL ANIMATION
   // =========================
   const scrollElements = document.querySelectorAll(".scroll-anim");
 
   function handleScrollAnimation() {
     scrollElements.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-
-      if (rect.top < window.innerHeight - 100) {
+      if (el.getBoundingClientRect().top < window.innerHeight - 100) {
         el.classList.add("show");
       }
     });
@@ -75,26 +60,21 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("load", handleScrollAnimation);
 
   // =========================
-  // THEME DARK / LIGHT
+  // THEME — sombre par défaut
   // =========================
   const themeToggle = document.getElementById("theme-toggle");
   const body = document.body;
 
-  const savedTheme = localStorage.getItem("theme");
-
-  if (savedTheme) {
-    body.setAttribute("data-theme", savedTheme);
-    updateThemeIcon(savedTheme);
-  }
+  // Si aucun thème sauvegardé → sombre par défaut
+  const savedTheme = localStorage.getItem("theme") || "dark";
+  body.setAttribute("data-theme", savedTheme);
+  updateThemeIcon(savedTheme);
 
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
-      const currentTheme = body.getAttribute("data-theme");
-      const newTheme = currentTheme === "dark" ? "light" : "dark";
-
+      const newTheme = body.getAttribute("data-theme") === "dark" ? "light" : "dark";
       body.setAttribute("data-theme", newTheme);
       localStorage.setItem("theme", newTheme);
-
       updateThemeIcon(newTheme);
     });
   }
@@ -102,10 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function updateThemeIcon(theme) {
     const icon = themeToggle?.querySelector("i");
     if (!icon) return;
-
-    icon.className = theme === "dark"
-      ? "fas fa-sun"
-      : "fas fa-moon";
+    icon.className = theme === "dark" ? "fas fa-sun" : "fas fa-moon";
   }
 
   // =========================
@@ -114,19 +91,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("show");
-        }
+        if (entry.isIntersecting) entry.target.classList.add("show");
       });
     },
-    {
-      threshold: 0.1,
-      rootMargin: "0px 0px -50px 0px"
-    }
+    { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
   );
 
-  document.querySelectorAll(".scroll-anim").forEach((el) => {
-    observer.observe(el);
-  });
+  document.querySelectorAll(".scroll-anim").forEach((el) => observer.observe(el));
 });
-
