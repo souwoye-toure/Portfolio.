@@ -37,6 +37,9 @@
               <a href="#Compétences">Compétences</a>
             </li>
             <li>
+              <a href="#Ce que j'apprends">Compétences</a>
+            </li>
+            <li>
               <a href="#Expériences">Expériences</a>
             </li>
             <li>
@@ -57,68 +60,45 @@
           </ul>
         </nav>
       </div>
+      <!-- Remplace tout ton bloc <div class="cv-photo-container">...</div> + links + <p> par ça -->
+        <!-- Remplace tout le contenu de ton <header> (à l'intérieur des balises) par ça -->
 
-      <div class="cv-photo-container">
-        <div class="introduction-contenu">
-          <h1>Souwoye Ibrahim TOURE</h1>
-          <img
-            src="pf.img/IMG_6887.jpg"
-            height="170px"
-            alt="Photo"
-            class="photo"
-          />
-          <p>Étudiante en Bachelor Informatique & Développement à IPSSI</p>
-        </div>
-        <div class="cv">
-          <img src="pf.img/CV.jpg" alt="cv_souwoye" width="200px" />
-          <a
-            href="pf/Souwoye-Ibrahim-TOURE-CV-Informatique.pdf"
-            download="mon_cv.pdf"
-            class="btn-telecharger"
-            >Télécharger CV</a
-          >
-        </div>
-      </div>
-      
-      <div class="links-container">
-        <a
-          href="https://github.com/souwoye-toure"
-          class="social-button_github-btn"
-          target="_blank"
-        >
-          <i class="fab fa-github"></i> GitHub
-        </a>
+<!-- BLOC HAUT : photo + nom + sous-titre + liens -->
+<div class="intro-top">
+  <img src="pf.img/IMG_6887.jpg" alt="Photo" class="photo" />
+  <h1>Souwoye Ibrahim TOURE</h1>
+  <p class="intro-titre">Étudiante en Bachelor Informatique & Développement à IPSSI</p>
+  <div class="links-container">
+    <a href="https://github.com/souwoye-toure" class="social-button_github-btn" target="_blank">
+      <i class="fab fa-github"></i> GitHub
+    </a>
+    <a href="www.linkedin.com/in/souwoye-ibrahim-toure" class="social-button_linkedin-btn" target="_blank">
+      <i class="fab fa-linkedin"></i> LinkedIn
+    </a>
+    <a href="mailto:touresouwoye7@gmail.com" class="social-button_email-btn">
+      <i class="fas fa-envelope"></i> Email
+    </a>
+    <a href="tel:0658088260" class="social-button_call-btn">
+      <i class="fas fa-phone"></i> Appel
+    </a>
+  </div>
+</div>
 
-        <a
-          href="www.linkedin.com/in/souwoye-ibrahim-toure"
-          class="social-button_linkedin-btn"
-          target="_blank"
-        >
-          <i class="fab fa-linkedin"></i> LinkedIn
-        </a>
+<!-- BLOC BAS : texte présentation + CV côte à côte -->
+<div class="intro-bottom">
+  <p class="intro-bottom-text">
+    Étudiante en première année de Bachelor Informatique à l'IPSSI de Lille, je développe des bases en développement web (HTML/CSS, JavaScript, PHP, C), en systèmes et réseaux ainsi qu'en cybersécurité — un domaine qui m'attire particulièrement.
+Mon parcours a une particularité : il y a quelques mois, j'étais encore à Tokyo. Cette année au Japon m'a profondément marquée — le dynamisme technologique du pays et sa culture de la rigueur ont renforcé mon envie de m'orienter vers l'informatique et mon goût pour les environnements internationaux.
+Curieuse, sérieuse et motivée, je cherche un stage pour mettre mes compétences au service d'une équipe et contribuer à des projets concrets. Si vous travaillez dans un environnement où la technique et l'innovation ont leur place, je serais ravie d'échanger 🙏
+  </p>
+  <div class="intro-bottom-cv">
+    <img src="pf.img/CV.jpg" alt="cv_souwoye" class="cv-preview" />
+    <a href="pf/Souwoye-Ibrahim-TOURE-CV-Informatique.pdf" download="mon_cv.pdf" class="btn-telecharger">
+      Télécharger CV
+    </a>
+  </div>
+</div>
 
-        <a
-          href="mailto:touresouwoye7@gmail.com"
-          class="social-button_email-btn"
-        >
-          <i class="fas fa-envelope"></i> Email
-        </a>
-
-        <a href="tel:0658088260" class="social-button_call-btn">
-          <i class="fas fa-phone"></i> Appel
-        </a>
-      </div>
-      <p>
-        Étudiante en première année de Bachelor Informatique à l’IPSSI, je
-        construis progressivement mes compétences en informatique générale. Ma
-        formation me permet d’acquérir des bases en développement (HTML/CSS,
-        JavaScript, PHP, C) et prévoit également l’apprentissage des systèmes et
-        réseaux (Linux, Windows Server, virtualisation, notions CCNA) ainsi que
-        des fondamentaux de la sécurité informatique (cryptographie,
-        durcissement système, RGPD). Intéressée par les enjeux liés à la
-        sécurité des systèmes, je souhaite continuer à apprendre par la pratique
-        et à travers une expérience professionnelle.
-      </p>
     </header>
 
     <main>
@@ -133,6 +113,102 @@
         <img src="pf.img/MySQL .jpg" alt="MySQL" width="169px" />
         <img src="pf.img/php.png" alt="PHP" width="169px" />
     </div>
+</section>
+<!-- ===== Section Compétences ===== -->
+<!-- À placer dans ton index.html à la place de ta section #Compétences actuelle -->
+<!-- Ajoute aussi le CSS ci-dessous dans ton style.css -->
+
+<section id="competences">
+  <h2>Ce que j'apprends</h2>
+
+  <div class="competences-grid">
+
+    <div class="comp-card">
+      <div class="comp-icon" style="background: rgba(108, 99, 255, 0.12);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 18 22 12 16 6"/>
+          <polyline points="8 6 2 12 8 18"/>
+        </svg>
+      </div>
+      <div class="comp-title">Développement web</div>
+      <div class="comp-desc">Conception d'interfaces, logique client et serveur, gestion de versions.</div>
+      <div class="comp-tags">
+        <span class="comp-tag">HTML / CSS</span>
+        <span class="comp-tag">JavaScript</span>
+        <span class="comp-tag">PHP</span>
+        <span class="comp-tag">Git / GitHub</span>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-icon" style="background: rgba(108, 99, 255, 0.12);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2"/>
+          <line x1="8" y1="21" x2="16" y2="21"/>
+          <line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+      </div>
+      <div class="comp-title">Algorithmique & bases de données</div>
+      <div class="comp-desc">Logique de programmation en C, conception d'algorithmes, requêtes et modélisation.</div>
+      <div class="comp-tags">
+        <span class="comp-tag">C</span>
+        <span class="comp-tag">Algorithmique</span>
+        <span class="comp-tag">SQL</span>
+        <span class="comp-tag">BDD relationnelle</span>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-icon" style="background: rgba(108, 99, 255, 0.12);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <div class="comp-title">Cybersécurité</div>
+      <div class="comp-desc">Notions de cryptographie, durcissement système et sensibilisation aux données personnelles.</div>
+      <div class="comp-tags">
+        <span class="comp-tag">Cryptographie</span>
+        <span class="comp-tag">Durcissement</span>
+        <span class="comp-tag">RGPD</span>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-icon" style="background: rgba(108, 99, 255, 0.12);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="8" height="8" rx="1"/>
+          <rect x="14" y="2" width="8" height="8" rx="1"/>
+          <rect x="2" y="14" width="8" height="8" rx="1"/>
+          <rect x="14" y="14" width="8" height="8" rx="1"/>
+        </svg>
+      </div>
+      <div class="comp-title">Systèmes & réseaux</div>
+      <div class="comp-desc">Architecture réseau, virtualisation, administration Linux et Windows Server.</div>
+      <div class="comp-tags">
+        <span class="comp-tag">CISCO CCNA 1 & 2</span>
+        <span class="comp-tag">Virtualisation</span>
+        <span class="comp-tag">Linux</span>
+        <span class="comp-tag">Windows Server</span>
+      </div>
+    </div>
+
+    <div class="comp-card">
+      <div class="comp-icon" style="background: rgba(108, 99, 255, 0.12);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+      </div>
+      <div class="comp-title">Développement de jeux</div>
+      <div class="comp-desc">Création de jeux vidéo avec Unity, scripting orienté objet en C#.</div>
+      <div class="comp-tags">
+        <span class="comp-tag">Unity</span>
+        <span class="comp-tag">C#</span>
+        <span class="comp-tag">Game design</span>
+      </div>
+    </div>
+
+  </div>
 </section>
 
 

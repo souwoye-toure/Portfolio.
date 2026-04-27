@@ -1,20 +1,127 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="projet.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeu du Pendu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+  const t = localStorage.getItem('theme');
+  if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+</script>
+  <link rel="stylesheet" href="projet.css">
 </head>
-<a href="../index.html" class="btn-retour">← Retour au portfolio</a>
 <body>
-    <h1>ShiFuMi</h1> 
-    <div id="jeu"> 
-        <button onclick="shiFuMi('pierre')">Pierre</button> 
-        <button onclick="shiFuMi('feuille')">Feuille</button> 
-        <button onclick="shiFuMi('ciseaux')">Ciseaux</button> 
-    </div> 
-    <div id="resultat"></div> 
-    <script src="JeuDuPendu.js"></script>
+
+  <a href="../index.html" class="btn-retour">← Retour au portfolio</a>
+
+  <div class="projet-container">
+    <h1>Jeu du Pendu 🪢</h1>
+
+    <div id="mot-affiche"></div>
+    <p id="erreurs">Erreurs : 0 / 6</p>
+
+    <div style="display:flex;gap:10px;width:100%;">
+      <input type="text" id="lettre" maxlength="1" placeholder="Une lettre..." style="flex:1">
+      <button onclick="proposerLettre()">Proposer</button>
+    </div>
+
+    <div id="lettres-entrees"></div>
+    <div id="resultat"></div>
+    <button onclick="resetJeu()" id="btnRejouer" style="display:none;width:100%;">🔄 Rejouer</button>
+  </div>
+
+  <script>
+    const mots = ["javascript", "portfolio", "developpeur", "ordinateur", "clavier", "algorithme", "fonction", "variable"];
+    let motSecret, lettresDevinees, erreurs, jeuTermine;
+
+    function choisirMot() {
+      return mots[Math.floor(Math.random() * mots.length)];
+    }
+
+    function afficherMot() {
+      const affichage = motSecret
+        .split("")
+        .map(l => lettresDevinees.includes(l) ? l : "_")
+        .join(" ");
+      document.getElementById("mot-affiche").textContent = affichage;
+    }
+
+    function proposerLettre() {
+      if (jeuTermine) return;
+
+      const input = document.getElementById("lettre");
+      const lettre = input.value.toLowerCase().trim();
+      input.value = "";
+
+      if (!lettre || !/^[a-z]$/.test(lettre)) {
+        document.getElementById("resultat").innerHTML = "⚠️ Entre une lettre valide.";
+        return;
+      }
+
+      if (lettresDevinees.includes(lettre)) {
+        document.getElementById("resultat").innerHTML = "⚠️ Tu as déjà proposé cette lettre.";
+        return;
+      }
+
+      lettresDevinees.push(lettre);
+
+      // Afficher les lettres déjà proposées
+      document.getElementById("lettres-entrees").innerHTML =
+        lettresDevinees.map(l => `<span>${l}</span>`).join("");
+
+      if (motSecret.includes(lettre)) {
+        document.getElementById("resultat").innerHTML = `✅ Bonne lettre !`;
+      } else {
+        erreurs++;
+        document.getElementById("erreurs").textContent = `Erreurs : ${erreurs} / 6`;
+        document.getElementById("resultat").innerHTML = `❌ Mauvaise lettre !`;
+      }
+
+      afficherMot();
+      verifierFin();
+    }
+
+    function verifierFin() {
+      const motDevine = motSecret.split("").every(l => lettresDevinees.includes(l));
+
+      if (motDevine) {
+        document.getElementById("resultat").innerHTML =
+          `🎉 Bravo ! Le mot était <strong>${motSecret}</strong>`;
+        terminer();
+      } else if (erreurs >= 6) {
+        document.getElementById("resultat").innerHTML =
+          `😢 Perdu ! Le mot était <strong>${motSecret}</strong>`;
+        terminer();
+      }
+    }
+
+    function terminer() {
+      jeuTermine = true;
+      document.getElementById("btnRejouer").style.display = "block";
+    }
+
+    function resetJeu() {
+      motSecret = choisirMot();
+      lettresDevinees = [];
+      erreurs = 0;
+      jeuTermine = false;
+
+      document.getElementById("erreurs").textContent = "Erreurs : 0 / 6";
+      document.getElementById("resultat").innerHTML = "";
+      document.getElementById("lettres-entrees").innerHTML = "";
+      document.getElementById("btnRejouer").style.display = "none";
+      afficherMot();
+    }
+
+    // Proposer avec Entrée
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("lettre").addEventListener("keydown", e => {
+        if (e.key === "Enter") proposerLettre();
+      });
+      resetJeu();
+    });
+  </script>
 </body>
 </html>

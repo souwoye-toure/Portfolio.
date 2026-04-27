@@ -2,32 +2,127 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jeu de Devinette</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+  const t = localStorage.getItem('theme');
+  if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+</script>
   <link rel="stylesheet" href="projet.css">
 </head>
 <body>
-  <a href="../index.html" class="btn-retour">← Retour au portfolio</a>
-  <div class="container">
-      <h1>Jeu de Devinette</h1>
 
-    
+  <a href="../index.html" class="btn-retour">← Retour au portfolio</a>
+
+  <div class="projet-container">
+    <h1>Devine le chiffre 🎲</h1>
+
     <div id="scoreboard">
-      <span id="scoreJoueur">Joueur : 0</span> |
+      <span id="scoreJoueur">Joueur : 0</span>
+      <span>|</span>
       <span id="scoreBot">Bot : 0</span>
     </div>
 
     <label for="number">Choisir un nombre (1 à 10) :</label>
-    <input type="number" name="number" id="number" min="1" max="10">
+    <input type="number" id="number" min="1" max="10" placeholder="Entre 1 et 10">
 
-    <button id="btnValider">Valider</button>
-    <button id="btnBot">Bot joue</button>
-    <button id="btnRejouer">Rejouer</button>
+    <div class="projet-btns">
+      <button id="btnValider">✅ Valider</button>
+      <button id="btnBot">🤖 Bot joue</button>
+      <button id="btnRejouer">🔄 Rejouer</button>
+    </div>
 
     <div id="message"></div>
-</div>
+  </div>
 
+  <script>
+    const gages = [
+      "Aboie comme un chien 🐶",
+      "Fais une danse 💃",
+      "Chante le générique de Pat'Patrouille 🎤",
+      "Marche sans chaussures 👟",
+      "Fais des sauts comme un lapin 🐇"
+    ];
 
+    let scoreJoueur = 0;
+    let scoreBot = 0;
 
-  <script src="numero.js"></script>
+    function afficher(texte) {
+      const zone = document.getElementById("message");
+      const p = document.createElement("p");
+      p.textContent = texte;
+      zone.appendChild(p);
+    }
+
+    function resetMessages() {
+      document.getElementById("message").innerHTML = "";
+    }
+
+    function genererNombreMystere() {
+      return Math.floor(Math.random() * 10) + 1;
+    }
+
+    function tirerGage(perdant) {
+      const indice = Math.floor(Math.random() * gages.length);
+      afficher("❌ " + perdant + " reçoit un gage : " + gages[indice]);
+    }
+
+    function majScore() {
+      document.getElementById("scoreJoueur").textContent = "Joueur : " + scoreJoueur;
+      document.getElementById("scoreBot").textContent = "Bot : " + scoreBot;
+    }
+
+    function joueurDevine() {
+      resetMessages();
+      const joueur = Number(document.getElementById("number").value);
+      const mystere = genererNombreMystere();
+
+      if (isNaN(joueur) || joueur < 1 || joueur > 10) {
+        afficher("⚠️ Entre un nombre valide entre 1 et 10.");
+        return;
+      }
+
+      if (joueur === mystere) {
+        scoreJoueur++;
+        majScore();
+        afficher("🎉 Bravo ! Tu as gagné (+1 point)");
+      } else {
+        afficher("❌ Raté ! Le nombre était " + mystere);
+        tirerGage("Le joueur");
+      }
+    }
+
+    function botJoue() {
+      resetMessages();
+      const nombreMystereBot = genererNombreMystere();
+      const propositionBot = genererNombreMystere();
+
+      if (propositionBot === nombreMystereBot) {
+        scoreBot++;
+        majScore();
+        afficher("🤖 Le bot a gagné (+1 point)");
+      } else {
+        afficher("❌ Le bot a raté ! Le nombre était " + nombreMystereBot);
+        tirerGage("Le bot");
+      }
+    }
+
+    function resetJeu() {
+      resetMessages();
+      scoreJoueur = 0;
+      scoreBot = 0;
+      majScore();
+      document.getElementById("number").value = "";
+      afficher("🔄 Nouvelle partie ! Devine un nombre entre 1 et 10.");
+    }
+
+    document.getElementById("btnValider").addEventListener("click", joueurDevine);
+    document.getElementById("btnBot").addEventListener("click", botJoue);
+    document.getElementById("btnRejouer").addEventListener("click", resetJeu);
+
+    majScore();
+    afficher("Bienvenue ! Devine un nombre entre 1 et 10.");
+  </script>
 </body>
 </html>

@@ -1,26 +1,55 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <title>Shifumi</title>
-    <link rel="stylesheet" href="projet.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShiFuMi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+  const t = localStorage.getItem('theme');
+  if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+</script>
+  <link rel="stylesheet" href="projet.css">
 </head>
 <body>
-    <a href="../index.html" class="btn-retour">← Retour au portfolio</a>
 
-<h1>ShiFuMi</h1>
+  <a href="../index.html" class="btn-retour">← Retour au portfolio</a>
 
-<div class="card">
+  <div class="projet-container">
+    <h1>ShiFuMi ✊✋✌️</h1>
 
-    <button onclick="play('pierre')">Pierre</button>
-    <button onclick="play('feuille')">Feuille</button>
-    <button onclick="play('ciseaux')">Ciseaux</button>
+    <div class="projet-btns">
+      <button onclick="play('pierre')">✊ Pierre</button>
+      <button onclick="play('feuille')">✋ Feuille</button>
+      <button onclick="play('ciseaux')">✌️ Ciseaux</button>
+    </div>
 
     <div id="resultat"></div>
+  </div>
 
-</div>
+  <script>
+    function play(choice) {
+      let options = ["pierre", "feuille", "ciseaux"];
+      let ai = options[Math.floor(Math.random() * 3)];
+      let result = "";
 
-<script src="Shifumi.js"></script>
+      if (choice === ai) {
+        result = "🤝 Égalité !";
+      } else if (
+        (choice === "pierre"  && ai === "ciseaux") ||
+        (choice === "feuille" && ai === "pierre")  ||
+        (choice === "ciseaux" && ai === "feuille")
+      ) {
+        result = "🎉 Victoire !";
+      } else {
+        result = "😢 Défaite...";
+      }
 
+      document.getElementById("resultat").innerHTML =
+        `<p>Toi : <strong>${choice}</strong></p>
+         <p>IA : <strong>${ai}</strong></p>
+         <p>${result}</p>`;
+    }
+  </script>
 </body>
 </html>

@@ -1,19 +1,65 @@
-<a href="../index.html" class="btn-retour">← Retour au portfolio</a>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculatrice</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+  const t = localStorage.getItem('theme');
+  if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+</script>
+  <link rel="stylesheet" href="projet.css">
+</head>
+<body>
 
-<div class="projet-container">
+  <a href="../index.html" class="btn-retour">← Retour au portfolio</a>
 
+  <div class="projet-container">
     <h1>Calculatrice</h1>
 
     <input type="number" id="nb1" placeholder="Premier nombre">
     <input type="number" id="nb2" placeholder="Deuxième nombre">
 
     <div class="projet-btns">
-        <button onclick="afficherResultat('addition')">+</button>
-        <button onclick="afficherResultat('soustraction')">-</button>
-        <button onclick="afficherResultat('multiplication')">*</button>
-        <button onclick="afficherResultat('division')">/</button>
+      <button onclick="afficherResultat('addition')">+</button>
+      <button onclick="afficherResultat('soustraction')">−</button>
+      <button onclick="afficherResultat('multiplication')">×</button>
+      <button onclick="afficherResultat('division')">÷</button>
     </div>
 
     <div id="resultat" class="resultat"></div>
+  </div>
 
-</div>
+  <script>
+    function addition(x, y) { return x + y; }
+    function soustraction(x, y) { return x - y; }
+    function multiply(x, y) { return x * y; }
+    function divide(x, y) {
+      if (y === 0) return 'Erreur : division par zéro';
+      return x / y;
+    }
+
+    function afficherResultat(operation) {
+      let nb1 = parseFloat(document.getElementById("nb1").value);
+      let nb2 = parseFloat(document.getElementById("nb2").value);
+
+      if (isNaN(nb1) || isNaN(nb2)) {
+        document.getElementById("resultat").innerHTML = "⚠️ Veuillez entrer deux nombres valides.";
+        return;
+      }
+
+      let resultat;
+      switch (operation) {
+        case 'addition':       resultat = addition(nb1, nb2); break;
+        case 'soustraction':   resultat = soustraction(nb1, nb2); break;
+        case 'multiplication': resultat = multiply(nb1, nb2); break;
+        case 'division':       resultat = divide(nb1, nb2); break;
+      }
+
+      document.getElementById("resultat").innerHTML =
+        `Résultat : <strong>${resultat}</strong>`;
+    }
+  </script>
+</body>
+</html>
